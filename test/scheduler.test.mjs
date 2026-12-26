@@ -80,6 +80,7 @@ test('lift names map to the right chart', () => {
   assert.equal(liftKey('Trap bar, low handle'), 'TBL');
   assert.equal(liftKey('Trap bar jump'), null);
   assert.equal(liftKey('Front squat'), 'FS');
+  assert.equal(liftKey('Back squat, parallel'), 'BSP');
 });
 
 test('exercises sharing a group number are kept together', () => {
