@@ -33,7 +33,7 @@ test('a normal week uses the preferred days', () => {
   assert.equal(w.cut.length, 0);
 });
 
-test('no planned lift creates three hard knee days in a row', () => {
+test('no planned lift creates three hard leg days in a row', () => {
   for (let d = 0; d < 7; d++) for (const type of ['practice', 'tryout', 'mini', 'game']) {
     const ev = { ...gym, x: { title: 'x', type, date: add(MON, d) } };
     const w = buildWeek(plan, ev, {}, MON);
