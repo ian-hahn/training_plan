@@ -17,7 +17,7 @@ Workout history, maxes, the season plan and calendar details live in the app's p
 - `<script id="engine">`: dates, the weekly scheduler, calendar import, and lift name matching. No page access, so it can be tested alone.
 - The second `<script>`: storage, screens, photo reading and calendar calls.
 
-Stored documents: `config/plan`, `config/events`, `config/settings`, `config/moves`, `config/tests`, `config/gcal`, `history/<month>` for imported days, and `workouts/<id>` for new ones. Exercises in a workout or planned session that share a `g` number were done as one superset.
+Stored documents: `config/plan`, `config/events`, `config/settings`, `config/moves`, `config/tests`, `config/gcal`, `config/review` (the last review Claude wrote), `history/<month>` for imported days, and `workouts/<id>` for new ones. Exercises in a workout or planned session that share a `g` number were done as one superset.
 
 ## Tests
 
