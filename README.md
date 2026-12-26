@@ -52,6 +52,10 @@ Exercises in a workout or planned session that share a `g` number were done as o
 
 Each planned exercise has a `wk` list with one entry per week of the block. An entry is either plain text (`t`) or sets (`s`), reps (`r`), a fraction of the working max (`p`), reps in reserve (`rir`) and a short instruction for that week (`n`), such as a tempo or pause. `of` names the lift whose max sets the weight. `raw: 1` keeps the exercise's own name when it is logged, so lowering-only sets and holds do not count toward that lift's estimated max.
 
+### Two sessions in a day
+
+A session can carry a `slot` of `AM` or `PM`. A session with `kind: 'attach'` lands on the same day as the lift named in `attach` (a list means use the first one that was placed), and follows it if the lift moves. `first` puts it ahead of the lift, and `flip` pushes that lift to the evening, which is how test days work.
+
 ## Tests
 
     node --test

@@ -93,6 +93,14 @@ test('a group with one exercise keeps its number', () => {
   assert.deepEqual(b.map(x => [x.n ?? 0, x.ex.length]), [[1, 1], [2, 2], [0, 1]]);
 });
 
+test('evening conditioning follows its lift, and a test goes before it', () => {
+  const p = { ...plan, sessions: { ...plan.sessions, pm: { title: 'PM', kind: 'attach', attach: ['gone', 'squat'], slot: 'PM', knee: 0, cns: 2 }, tst: { title: 'Test', kind: 'attach', attach: 'pull', slot: 'AM', first: 1, flip: 1, knee: 0, cns: 2 } },
+    phases: [{ ...plan.phases[0], t: [{ k: 'squat', pref: 2, slot: 'AM' }, { k: 'pull', pref: 5, slot: 'AM' }, { k: 'pm', pref: 2 }, { k: 'tst', pref: 5 }] }] };
+  const w = buildWeek(p, {}, {}, MON);
+  assert.equal(dayOf(w, 'pm'), dayOf(w, 'squat'));
+  assert.deepEqual(w.placed.map(x => x.k + (x.slot || '')), ['squatAM', 'pmPM', 'tstAM', 'pullPM']);
+});
+
 test('a cycling block repeats its loading pattern', () => {
   const p = { ...plan, phases: [{ ...plan.phases[0], cycle: 4 }] };
   assert.equal(buildWeek(p, {}, {}, add(MON, 28)).placed[0].wkn, 1);
