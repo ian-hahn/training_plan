@@ -88,6 +88,11 @@ test('exercises sharing a group number are kept together', () => {
   assert.deepEqual(b.map(x => [x.n ?? 0, x.ex.map(e => e.name).join('')]), [[1, 'ab'], [0, 'solo'], [2, 'cd']]);
 });
 
+test('a group with one exercise keeps its number', () => {
+  const b = globalThis.E.blocks([{ name: 'press', g: 1 }, { name: 'bench', g: 2 }, { name: 'row', g: 2 }, { name: 'bike' }]);
+  assert.deepEqual(b.map(x => [x.n ?? 0, x.ex.length]), [[1, 1], [2, 2], [0, 1]]);
+});
+
 test('a cycling block repeats its loading pattern', () => {
   const p = { ...plan, phases: [{ ...plan.phases[0], cycle: 4 }] };
   assert.equal(buildWeek(p, {}, {}, add(MON, 28)).placed[0].wkn, 1);
