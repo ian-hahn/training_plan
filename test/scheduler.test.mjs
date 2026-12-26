@@ -7,7 +7,7 @@ import vm from 'node:vm';
 
 const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const engine = html.match(/<script id="engine">([\s\S]*?)<\/script>/)[1];
-vm.runInThisContext(engine + ';globalThis.E={buildWeek,commits,fromCal,effective,liftKey,add,EV};');
+vm.runInThisContext(engine + ';globalThis.E={buildWeek,commits,fromCal,effective,liftKey,add,EV,blocks};');
 const { buildWeek, commits, fromCal, effective, liftKey, add, EV } = globalThis.E;
 
 const MON = '2030-01-07';
@@ -80,4 +80,9 @@ test('lift names map to the right chart', () => {
   assert.equal(liftKey('Trap bar, low handle'), 'TBL');
   assert.equal(liftKey('Trap bar jump'), null);
   assert.equal(liftKey('Front squat'), 'FS');
+});
+
+test('exercises sharing a group number are kept together', () => {
+  const b = globalThis.E.blocks([{ name: 'a', g: 1 }, { name: 'b', g: 1 }, { name: 'solo' }, { name: 'c', g: 2 }, { name: 'd', g: 2 }]);
+  assert.deepEqual(b.map(x => [x.n ?? 0, x.ex.map(e => e.name).join('')]), [[1, 'ab'], [0, 'solo'], [2, 'cd']]);
 });

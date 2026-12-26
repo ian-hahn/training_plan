@@ -10,14 +10,14 @@ Pushing here does not update the live app. The two are updated together by hand.
 
 ## What is not in this repo
 
-Workout history, check-ins, maxes, the season plan and calendar details live in the app's private storage. Keep them out of git.
+Workout history, maxes, the season plan and calendar details live in the app's private storage. Keep them out of git.
 
 ## How the code is laid out
 
 - `<script id="engine">`: dates, the weekly scheduler, calendar import, and lift name matching. No page access, so it can be tested alone.
 - The second `<script>`: storage, screens, photo reading and calendar calls.
 
-Stored documents: `config/plan`, `config/events`, `config/settings`, `config/moves`, `config/checkins`, `config/tests`, `config/gcal`, `history/<month>` for imported days, and `workouts/<id>` for new ones.
+Stored documents: `config/plan`, `config/events`, `config/settings`, `config/moves`, `config/tests`, `config/gcal`, `history/<month>` for imported days, and `workouts/<id>` for new ones. Exercises in a workout or planned session that share a `g` number were done as one superset.
 
 ## Tests
 
