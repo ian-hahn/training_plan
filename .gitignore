@@ -1,5 +1,31 @@
-node_modules/
-.DS_Store
-*.xlsx
+# Personal training data: never commit
 db/
+live/
+exports/
 *.export.json
+*.xlsx
+*.xls
+*.csv
+*.ics
+
+# Workout photos and screenshots
+*.heic
+*.HEIC
+*.jpg
+*.jpeg
+*.JPG
+*.png
+*.PNG
+
+# Secrets
+.env
+.env.*
+
+# Tools and editors
+node_modules/
+coverage/
+*.log
+.vscode/
+.idea/
+*.swp
+.DS_Store
