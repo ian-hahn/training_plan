@@ -101,6 +101,12 @@ test('evening conditioning follows its lift, and a test goes before it', () => {
   assert.deepEqual(w.placed.map(x => x.k + (x.slot || '')), ['squatAM', 'pmPM', 'tstAM', 'pullPM']);
 });
 
+test('a morning session can share a day with team training', () => {
+  const p = { ...plan, sessions: { ...plan.sessions, ub: { title: 'Upper', kind: 'attach', attach: '@gameface', slot: 'AM', knee: 0, cns: 1 } }, phases: [{ ...plan.phases[0], t: [...plan.phases[0].t, { k: 'ub', pref: 1 }] }] };
+  const team = { a: { title: 'Team', type: 'gameface', dow: 3, from: MON, to: add(MON, 6) } };
+  assert.equal(dayOf(buildWeek(p, team, {}, MON), 'ub'), add(MON, 3));
+});
+
 test('a cycling block repeats its loading pattern', () => {
   const p = { ...plan, phases: [{ ...plan.phases[0], cycle: 4 }] };
   assert.equal(buildWeek(p, {}, {}, add(MON, 28)).placed[0].wkn, 1);

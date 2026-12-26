@@ -54,7 +54,7 @@ Each planned exercise has a `wk` list with one entry per week of the block. An e
 
 ### Two sessions in a day
 
-A session can carry a `slot` of `AM` or `PM`. A session with `kind: 'attach'` lands on the same day as the lift named in `attach` (a list means use the first one that was placed), and follows it if the lift moves. `first` puts it ahead of the lift, and `flip` pushes that lift to the evening, which is how test days work.
+A session can carry a `slot` of `AM` or `PM`. A session with `kind: 'attach'` lands on the same day as the lift named in `attach` (a list means use the first one that was placed, and `@gameface` means a day with team training), and follows it if the lift moves. `first` puts it ahead of the lift, and `flip` pushes that lift to the evening, which is how test days work.
 
 ## Tests
 
