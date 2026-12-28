@@ -50,7 +50,7 @@ Exercises in a workout or planned session that share a `g` number were done as o
 
 ### Planned sets
 
-Each planned exercise has a `wk` list with one entry per week of the block. An entry is either plain text (`t`) or sets (`s`), reps (`r`), a fraction of the working max (`p`), reps in reserve (`rir`) and a short instruction for that week (`n`), such as a tempo or pause. `of` names the lift whose max sets the weight. `raw: 1` keeps the exercise's own name when it is logged, so lowering-only sets and holds do not count toward that lift's estimated max.
+Each planned exercise has a `wk` list with one entry per week of the block. An entry is either plain text (`t`) or sets (`s`), reps (`r`), a fraction of the working max (`p`), reps in reserve (`rir`) and a short instruction for that week (`n`), such as a tempo or pause. `lb` holds a set weight or range for lifts without a working max, and `tp` is the tempo as E:I:C:R (seconds lowering, paused, lifting, and between reps, with X for as fast as possible). An exercise can carry a default `tp` that a week overrides. `of` names the lift whose max sets the weight. `raw: 1` keeps the exercise's own name when it is logged, so lowering-only sets and holds do not count toward that lift's estimated max.
 
 ### Two sessions in a day
 
